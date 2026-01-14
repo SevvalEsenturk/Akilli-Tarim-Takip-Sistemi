@@ -1,0 +1,56 @@
+# Veri İşleme
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# Makine Öğrenmesi
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+lightgbm>=4.0.0
+
+# Deep Learning (Opsiyonel)
+# tensorflow>=2.13.0
+# torch>=2.0.0
+
+# Veri Görselleştirme
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# IoT ve Sensör İletişimi
+paho-mqtt>=1.6.0
+pyserial>=3.5
+
+# API Framework
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+
+# Veritabanı
+sqlalchemy>=2.0.0
+pymongo>=4.4.0
+psycopg2-binary>=2.9.0
+
+# Konfigürasyon
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# Utilities
+python-dateutil>=2.8.0
+pytz>=2023.3
+requests>=2.31.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Logging
+loguru>=0.7.0
+
+# Jupyter
+jupyter>=1.0.0
+notebook>=7.0.0
+ipykernel>=6.25.0
+
+# Word dosyası okuma (mevcut)
+python-docx>=0.8.11

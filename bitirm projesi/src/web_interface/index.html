@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTAR - Bitki Önerisi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #2196F3;
+        }
+
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h2 {
+            color: #4CAF50;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .confidence {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .alternatives {
+            margin-top: 20px;
+        }
+
+        .alternatives h3 {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .alt-item {
+            padding: 8px;
+            background: white;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="margin-bottom: 20px;">
+            <a href="index.html" style="color: #2196F3; text-decoration: none; margin-right: 15px;"><strong>Bitki Önerisi</strong></a>
+            <a href="crop_requirements.html" style="color: #2196F3; text-decoration: none;">Bitki Gereksinimleri →</a>
+        </div>
+
+        <h1>ARTAR - Bitki Önerisi Sistemi</h1>
+        <p class="subtitle">Toprak ve iklim bilgilerinize göre en uygun bitki türünü önerir</p>
+
+        <form id="predictionForm">
+            <div class="form-group">
+                <label for="N">Azot (N) - mg/kg</label>
+                <input type="number" id="N" name="N" min="0" max="140" step="0.1" required placeholder="0-140">
+            </div>
+
+            <div class="form-group">
+                <label for="P">Fosfor (P) - mg/kg</label>
+                <input type="number" id="P" name="P" min="0" max="145" step="0.1" required placeholder="0-145">
+            </div>
+
+            <div class="form-group">
+                <label for="K">Potasyum (K) - mg/kg</label>
+                <input type="number" id="K" name="K" min="0" max="205" step="0.1" required placeholder="0-205">
+            </div>
+
+            <div class="form-group">
+                <label for="temperature">Sıcaklık (°C)</label>
+                <input type="number" id="temperature" name="temperature" min="8" max="44" step="0.1" required placeholder="8-44">
+            </div>
+
+            <div class="form-group">
+                <label for="humidity">Nem (%)</label>
+                <input type="number" id="humidity" name="humidity" min="14" max="100" step="0.1" required placeholder="14-100">
+            </div>
+
+            <div class="form-group">
+                <label for="ph">pH Değeri</label>
+                <input type="number" id="ph" name="ph" min="3.5" max="10" step="0.1" required placeholder="3.5-10">
+            </div>
+
+            <div class="form-group">
+                <label for="rainfall">Yağış (mm)</label>
+                <input type="number" id="rainfall" name="rainfall" min="20" max="300" step="0.1" required placeholder="20-300">
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">Tahmin Et</button>
+            <button type="button" class="btn btn-secondary" id="exampleBtn">Örnek Veri Yükle</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <p>Yükleniyor...</p>
+        </div>
+
+        <div class="error" id="error"></div>
+
+        <div class="result" id="result">
+            <h2 id="predictedCrop">-</h2>
+            <p class="confidence">Güven: <strong id="confidenceText">0%</strong></p>
+
+            <div class="alternatives">
+                <h3>Diğer Öneriler:</h3>
+                <div id="alternatives"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Ankara Üniversitesi - ARTAR Projesi
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+
+        document.getElementById('predictionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                N: parseFloat(document.getElementById('N').value),
+                P: parseFloat(document.getElementById('P').value),
+                K: parseFloat(document.getElementById('K').value),
+                temperature: parseFloat(document.getElementById('temperature').value),
+                humidity: parseFloat(document.getElementById('humidity').value),
+                ph: parseFloat(document.getElementById('ph').value),
+                rainfall: parseFloat(document.getElementById('rainfall').value)
+            };
+
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('result').classList.remove('show');
+            document.getElementById('error').classList.remove('show');
+            document.getElementById('submitBtn').disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/predict`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) throw new Error('API hatası');
+
+                const data = await response.json();
+
+                document.getElementById('predictedCrop').textContent = data.predicted_crop.toUpperCase();
+                document.getElementById('confidenceText').textContent = data.confidence.toFixed(1) + '%';
+
+                const alternativesDiv = document.getElementById('alternatives');
+                alternativesDiv.innerHTML = '';
+
+                data.top_3_recommendations.forEach((rec, index) => {
+                    const altItem = document.createElement('div');
+                    altItem.className = 'alt-item';
+                    altItem.innerHTML = `
+                        <span>${index + 1}. ${rec.crop}</span>
+                        <span>${rec.confidence.toFixed(1)}%</span>
+                    `;
+                    alternativesDiv.appendChild(altItem);
+                });
+
+                document.getElementById('result').classList.add('show');
+
+            } catch (error) {
+                document.getElementById('error').textContent = 'Hata: API bağlantısı başarısız.';
+                document.getElementById('error').classList.add('show');
+            } finally {
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('submitBtn').disabled = false;
+            }
+        });
+
+        document.getElementById('exampleBtn').addEventListener('click', () => {
+            document.getElementById('N').value = 80;
+            document.getElementById('P').value = 50;
+            document.getElementById('K').value = 40;
+            document.getElementById('temperature').value = 24.5;
+            document.getElementById('humidity').value = 82;
+            document.getElementById('ph').value = 6.5;
+            document.getElementById('rainfall').value = 240;
+        });
+    </script>
+</body>
+</html>

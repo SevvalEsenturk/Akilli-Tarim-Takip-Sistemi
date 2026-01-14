@@ -1,0 +1,86 @@
+# ARTAR Akıllı Tarım Projesi - Ana Konfigürasyon
+
+# Proje Bilgileri
+project:
+  name: "ARTAR - Akıllı Tarım Otomasyon Sistemi"
+  version: "1.0.0"
+  authors:
+    - "Şevval Esentürk"
+    - "Vasim Durmuş"
+    - "Elif Merve Yılmaz"
+
+# Veri Yolları
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  models: "models/saved_models"
+  logs: "logs"
+
+# Sensör Ayarları
+sensors:
+  soil_moisture:
+    enabled: true
+    min_value: 0
+    max_value: 100
+    unit: "percentage"
+
+  temperature:
+    enabled: true
+    min_value: -20
+    max_value: 50
+    unit: "celsius"
+
+  ph:
+    enabled: true
+    min_value: 0
+    max_value: 14
+    unit: "pH"
+
+  ec:
+    enabled: true
+    min_value: 0
+    max_value: 5000
+    unit: "µS/cm"
+
+# IoT Ayarları
+iot:
+  protocol: "LoRaWAN"
+  mqtt:
+    broker: "localhost"
+    port: 1883
+    topics:
+      sensors: "artar/sensors/#"
+      actuators: "artar/actuators/#"
+
+# Makine Öğrenmesi
+ml:
+  train_test_split: 0.8
+  validation_split: 0.2
+  random_state: 42
+
+  models:
+    irrigation:
+      algorithm: ["RandomForest", "XGBoost"]
+      target_accuracy: 0.80
+
+    fertilization:
+      algorithm: ["GradientBoosting", "LightGBM"]
+      target_accuracy: 0.80
+
+# Hedefler
+targets:
+  water_saving: 0.20  # %20 tasarruf
+  energy_saving: 0.25  # %25 tasarruf
+  prediction_accuracy: 0.80  # >%80 doğruluk
+  correlation_threshold: 0.70  # %70 korelasyon
+
+# API Ayarları
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+
+# Veritabanı
+database:
+  type: "sqlite"
+  path: "data/artar_database.db"
